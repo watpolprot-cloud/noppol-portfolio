@@ -282,6 +282,8 @@ td.code{font-family:var(--font-mono);color:var(--violet);white-space:nowrap;font
 /* ---------- awards ---------- */
 .awards-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:28px;align-items:start}
 .award-list{list-style:none;margin:0;padding:0}
+.award-main{min-width:0}
+.award-sub{font-family:var(--font-body);font-size:var(--step-1);margin:36px 0 12px}
 .award-list li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
 .award-list li:first-child{border-top:1.5px solid var(--ink)}
 .award-list .y{font-family:var(--font-mono);font-weight:500;color:var(--gold);font-size:.95rem}
@@ -313,6 +315,10 @@ td.code{font-family:var(--font-mono);color:var(--violet);white-space:nowrap;font
 .orders-head{margin-bottom:24px}
 .orders-head h3{font-size:var(--step-2);margin-bottom:8px}
 .orders-head p{color:var(--muted);max-width:44em}
+.train-tbl td:first-child{white-space:nowrap}
+.train-tbl td:nth-child(3){color:var(--muted);font-size:.86rem}
+.train-tbl td:last-child,.train-tbl th:last-child{text-align:right;font-family:var(--font-mono);padding-right:0}
+@media (max-width:720px){.train-tbl thead{display:none}.train-tbl tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.train-tbl td{border:0;padding:2px 0}.train-tbl td:nth-child(1){grid-column:1;grid-row:1}.train-tbl td:nth-child(4){grid-column:2;grid-row:1}.train-tbl td:nth-child(2),.train-tbl td:nth-child(3){grid-column:1/-1}.train-tbl td:last-child::after{content:" ชม."}}
 
 /* ---------- archive ---------- */
 .arch-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
@@ -780,7 +786,7 @@ section.al{padding-block:40px 48px}
         </figure>
       </div>
       <dl class="facts hi" style="--hd:.85s">
-        <div><dt>ตำแหน่ง</dt><dd>ครู วิทยฐานะครูชำนาญการพิเศษ</dd></div>
+        <div><dt>ตำแหน่ง</dt><dd>ครู วิทยฐานะครูชำนาญการพิเศษ (ตั้งแต่ 11 พฤศจิกายน 2568)</dd></div>
         <div><dt>รับราชการครู</dt><dd>ตั้งแต่ 27 พฤษภาคม 2557</dd></div>
         <div><dt>วุฒิการศึกษาสูงสุด</dt><dd>กศ.ม. การวัด ประเมิน และวิจัยการศึกษา มศว</dd></div>
         <div><dt>ความเชี่ยวชาญ</dt><dd>ฟิสิกส์ · การวัดและประเมินผล · STEM และ IS</dd></div>
@@ -997,7 +1003,7 @@ section.al{padding-block:40px 48px}
           </div>
           <ul class="honors">
             <li><span class="lvl prov">จังหวัด</span><span>Best Practice นวัตกรรมด้านการจัดการเรียนรู้ ระดับดีเยี่ยม สำนักงานศึกษาธิการจังหวัดกรุงเทพมหานคร ปีงบประมาณ 2569</span></li>
-            <li><span class="lvl area">สหวิทยาเขต</span><span>ระดับดีเยี่ยม ลำดับที่ 1 ด้านนวัตกรรมการจัดการเรียนรู้ Active Learning สหวิทยาเขตวชิรบูรพา</span></li>
+            <li><span class="lvl area">สหวิทยาเขต</span><span>ระดับดีเยี่ยม ลำดับที่ 1 ด้านนวัตกรรมการจัดการเรียนรู้ Active Learning สหวิทยาเขตวชิรบูรพา ปีการศึกษา 2569</span></li>
             <li><span class="lvl">เผยแพร่</span><span>คลังสื่อ OBEC Content Center ของ สพฐ. และผ่านการกลั่นกรองในวง PLC 8 ครั้ง</span></li>
           </ul>
           <div class="links">
@@ -1084,6 +1090,7 @@ section.al{padding-block:40px 48px}
         <div class="panel k3-info">
           <dl class="k3-facts">
             <div><dt>วิทยฐานะ</dt><dd>ครูชำนาญการพิเศษ (คศ.3)</dd></div>
+            <div><dt>มีผลตั้งแต่</dt><dd>11 พฤศจิกายน 2568 ตามคำสั่งสำนักงานเขตพื้นที่การศึกษามัธยมศึกษากรุงเทพมหานคร เขต 2 ที่ 84/2569 สั่ง ณ วันที่ 19 กุมภาพันธ์ 2569</dd></div>
             <div><dt>แบบประเมิน</dt><dd>PA 4/ส/สพฐ. ด้านที่ 1 ทักษะการจัดการเรียนรู้และการจัดการชั้นเรียน</dd></div>
             <div><dt>แผนการสอน</dt><dd>แผนที่ 36 เรื่อง ความต้านทานไฟฟ้าในวัสดุ หน่วยที่ 3 ไฟฟ้ากระแส</dd></div>
             <div><dt>รายวิชา</dt><dd>ว32204 ฟิสิกส์เพิ่มเติม 4 ชั้นมัธยมศึกษาปีที่ 5</dd></div>
@@ -1220,14 +1227,17 @@ section.al{padding-block:40px 48px}
         <p>เรียงจากปีล่าสุด ป้ายสีบอกระดับของรางวัล</p>
       </div>
       <div class="awards-grid">
+        <div class="award-main">
         <ul class="award-list">
           <li><span class="y">2569</span><div><h3>โล่เกียรติคุณ ครูที่มีผลงานดีเด่น ด้านการดูแลช่วยเหลือนักเรียน</h3><p>สำนักงานคณะกรรมการการศึกษาขั้นพื้นฐาน ร่วมกับ สภาผู้ปกครองและครูแห่งประเทศไทย</p><span class="lvl nat">ระดับประเทศ</span></div></li>
           <li><span class="y">2569</span><div><h3>Best Practice การพัฒนานวัตกรรมทางการศึกษา นวัตกรรมด้านการจัดการเรียนรู้ ระดับดีเยี่ยม</h3><p>สำนักงานศึกษาธิการจังหวัดกรุงเทพมหานคร ประจำปีงบประมาณ 2569 · ผลงาน iEXP Model</p><span class="lvl prov">ระดับจังหวัด</span><button type="button" class="lnk" data-pv="docs/cert/cert-2569-09-bestpractice-bkk.jpg" data-title="แนวปฏิบัติที่เป็นเลิศ (Best Practice) ด้านการจัดการเรียนรู้ ระดับดีเยี่ยม" data-group="รางวัลและการยกย่อง">ดูเกียรติบัตร</button></div></li>
-          <li><span class="y">2569</span><div><h3>ระดับดีเยี่ยม ลำดับที่ 1 ด้านนวัตกรรมการจัดการเรียนรู้ Active Learning</h3><p>สหวิทยาเขตวชิรบูรพา · ผลงาน iEXP Model</p><span class="lvl area">ระดับสหวิทยาเขต</span></div></li>
+          <li><span class="y">2569</span><div><h3>ระดับดีเยี่ยม ลำดับที่ 1 ด้านนวัตกรรมการจัดการเรียนรู้ Active Learning</h3><p>สหวิทยาเขตวชิรบูรพา ปีการศึกษา 2569 · ผลงาน iEXP Model</p><span class="lvl area">ระดับสหวิทยาเขต</span></div></li>
           <li><span class="y">2569</span><div><h3>รางวัลระดับเหรียญทอง การประกวดสิ่งประดิษฐ์ทางวิทยาศาสตร์ ระดับมัธยมศึกษาตอนปลาย</h3><p>นิทรรศการวันวิทยาศาสตร์ ประจำปี พ.ศ. 2569 คณะวิทยาศาสตร์ สถาบันเทคโนโลยีพระจอมเกล้าเจ้าคุณทหารลาดกระบัง (4–5 กันยายน 2569) · ครูที่ปรึกษาผลงาน SmartVibe ร่วมกับครูสุดสาคร หมายชม</p><span class="lvl">ครูที่ปรึกษา</span><button type="button" class="lnk" data-pv="docs/cert/cert-2569-09-kmitl-smartvibe-gold.jpg" data-title="เกียรติบัตรระดับเหรียญทอง การประกวดสิ่งประดิษฐ์ทางวิทยาศาสตร์ ระดับมัธยมศึกษาตอนปลาย ผลงาน SmartVibe" data-group="รางวัลและการยกย่อง">ดูเกียรติบัตร</button></div></li>
           <li><span class="y">2568</span><div><h3>ประกาศเกียรติคุณบัตร ผลงานระดับดีเยี่ยม ด้านกระบวนการส่งเสริมการเรียนรู้ และยกระดับคุณภาพการศึกษา</h3><p>กระทรวงศึกษาธิการ · การนำเสนอผลงานการปฏิบัติที่ประสบผลสำเร็จตามนโยบายการศึกษาของกระทรวงศึกษาธิการ ประจำปี พ.ศ. 2568 (8 สิงหาคม 2568)</p><span class="lvl nat">ระดับประเทศ</span><button type="button" class="lnk" data-pv="docs/cert/cert-2568-08-moe-excellence.jpg" data-title="ประกาศเกียรติคุณบัตร ผลงานระดับดีเยี่ยม ด้านกระบวนการส่งเสริมการเรียนรู้ และยกระดับคุณภาพการศึกษา" data-group="รางวัลและการยกย่อง">ดูเกียรติบัตร</button></div></li>
             <li><span class="y">2568</span><div><h3>รางวัลเหรียญเงิน กลุ่มการเกษตร I-New Gen Award 2025</h3><p>สำนักงานการวิจัยแห่งชาติ (วช.) · ครูผู้คุมทีมผลงาน SmartPipe</p><span class="lvl nat">ระดับประเทศ</span></div></li>
+          <li><span class="y">2568</span><div><h3>ผลการประเมินระดับดีเยี่ยม การปฏิบัติที่ประสบผลสำเร็จตามนโยบายการศึกษาของกระทรวงศึกษาธิการ (RE02 MOE AWARDS ครั้งที่ 2)</h3><p>สำนักงานศึกษาธิการภาค 2 (31 กรกฎาคม 2568)</p><span class="lvl prov">ระดับภาค</span></div></li>
           <li><span class="y">2568</span><div><h3>เหรียญทอง รองชนะเลิศอันดับ 1 การประกวดโครงงานวิทยาศาสตร์ ประเภททดลอง ม.4–ม.6</h3><p>งานศิลปหัตถกรรมนักเรียน ครั้งที่ 73 ปีการศึกษา 2568 สพม.กรุงเทพมหานคร เขต 2 · ครูผู้สอนนักเรียน</p><span class="lvl area">ระดับเขตพื้นที่</span><button type="button" class="lnk" data-pv="docs/cert/cert-2569-01-silpa73-gold.jpg" data-title="ครูผู้สอนนักเรียน รางวัลเหรียญทอง รองชนะเลิศอันดับ 1 การประกวดโครงงานวิทยาศาสตร์ ประเภททดลอง ม.4–ม.6" data-group="รางวัลและการยกย่อง">ดูเกียรติบัตร</button></div></li>
+          <li><span class="y">2568</span><div><h3>ระดับดีเยี่ยม ประเภทรางวัลครูผู้สอน ด้านนวัตกรรมการจัดการเรียนรู้ Active Learning กลุ่มสาระการเรียนรู้วิทยาศาสตร์</h3><p>การประกวดผลการปฏิบัติที่เป็นเลิศ (Best Practice) ตามนโยบาย “เรียนดี มีความสุข” เพื่อพัฒนาคุณภาพการศึกษา สู่องค์กรแห่งนวัตกรรม “BKK 2 Educational Innovation” สหวิทยาเขตวชิรบูรพา สพม.กรุงเทพมหานคร เขต 2 ปีการศึกษา 2568</p><span class="lvl area">ระดับสหวิทยาเขต</span></div></li>
           <li><span class="y">2568</span><div><h3>โล่ “ครูดีในดวงใจเพื่อนครู” อันดับที่ 1 และเหรียญ “ครูดีในดวงใจนักเรียน” ระดับชั้น ม.5 อันดับที่ 2</h3><p>กิจกรรมเชิดชูเกียรติ “เพชรแห่งพรต” ปีการศึกษา 2568 โรงเรียนพรตพิทยพยัต</p><span class="lvl">ระดับโรงเรียน</span></div></li>
           <li><span class="y">2567</span><div><h3>โล่ “ครูดีในดวงใจเพื่อนครู” อันดับที่ 1 และ “ครูดีในดวงใจนักเรียน” ระดับชั้น ม.5</h3><p>กิจกรรมเชิดชูเกียรติ “เพชรแห่งพรต” ปีการศึกษา 2567</p><span class="lvl">ระดับโรงเรียน</span></div></li>
           <li><span class="y">2566</span><div><h3>รางวัลครูดีในดวงใจเพื่อนครู และรางวัลหัวหน้าระดับยอดเยี่ยม</h3><p>กิจกรรมเชิดชูเกียรติ “เพชรแห่งพรต” ปีการศึกษา 2566</p><span class="lvl">ระดับโรงเรียน</span></div></li>
@@ -1236,6 +1246,12 @@ section.al{padding-block:40px 48px}
           <li><span class="y">สพม.17</span><div><h3>รองชนะเลิศอันดับ 1 งานวิจัยเชิงบริหาร ระดับดีเยี่ยม (87.00 คะแนน)</h3><p>การบริหารจัดการรูปแบบการจัดการเรียนการสอนด้วยโครงงานเป็นฐานร่วมกับแนวคิดจิตศึกษา</p><span class="lvl area">ระดับเขตพื้นที่</span></div></li>
           <li><span class="y">ตราด</span><div><h3>เหรียญเงิน โครงงานบูรณาการ STEM ศึกษา (79 คะแนน)</h3><p>งานศิลปหัตถกรรมนักเรียน ระดับจังหวัด · ครูที่ปรึกษาโครงงาน</p><span class="lvl">ระดับจังหวัด</span></div></li>
         </ul>
+        <h3 class="award-sub">การเข้าร่วมการแข่งขัน</h3>
+        <ul class="award-list">
+          <li><span class="y">2569</span><div><h3>ครูที่ปรึกษาและดูแลทีมผู้เข้าแข่งขัน ผลงาน SmartVibe</h3><p>การแข่งขันนวัตกรรมสิ่งประดิษฐ์ทางด้านวิทยาศาสตร์และเทคโนโลยี KMUTT Engineering Open House 2026 คณะวิศวกรรมศาสตร์ มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี (7 พฤศจิกายน 2569)</p><span class="lvl">เข้าร่วม</span><button type="button" class="lnk" data-pv="docs/cert/cert-2569-11-kmutt-smartvibe-participation.jpg" data-title="เกียรติบัตรครูที่ปรึกษาและดูแลทีมผู้เข้าแข่งขัน การแข่งขันนวัตกรรมสิ่งประดิษฐ์ทางด้านวิทยาศาสตร์และเทคโนโลยี KMUTT Engineering Open House 2026 ผลงาน SmartVibe" data-group="รางวัลและการยกย่อง">ดูเกียรติบัตร</button></div></li>
+          <li><span class="y">2568</span><div><h3>การแข่งขันจรวดขวดน้ำระดับประเทศ ครั้งที่ 24</h3><p>องค์การพิพิธภัณฑ์วิทยาศาสตร์แห่งชาติ (อพวช.) ณ มหาวิทยาลัยเทคโนโลยีราชมงคลธัญบุรี (22 สิงหาคม 2568)</p><span class="lvl">ระดับประเทศ · เข้าร่วม</span></div></li>
+        </ul>
+        </div>
         <div class="award-photos">
           <figure><button type="button" data-zoom="assets/img/w/award-2569-stage.jpg" data-cap="รับโล่ครูที่มีผลงานดีเด่น ด้านการดูแลช่วยเหลือนักเรียน ปี 2569 ณ ศูนย์ประชุม NICE"><img src="assets/img/w/award-2569-stage.jpg" alt="ครูนพพลรับโล่บนเวที" loading="lazy"></button><figcaption>รับโล่ครูที่มีผลงานดีเด่น ด้านการดูแลช่วยเหลือนักเรียน 2569</figcaption></figure>
           <figure><button type="button" data-zoom="assets/img/w/award-2569-plaque.jpg" data-cap="โล่เกียรติคุณ ครูที่มีผลงานดีเด่น ด้านการดูแลช่วยเหลือนักเรียน ประจำปี 2569"><img src="assets/img/w/award-2569-plaque.jpg" alt="ครูนพพลถือโล่เกียรติคุณและช่อดอกทานตะวัน" loading="lazy"></button><figcaption>โล่เกียรติคุณจาก สพฐ. ร่วมกับสภาผู้ปกครองและครูแห่งประเทศไทย</figcaption></figure>
@@ -1282,10 +1298,48 @@ section.al{padding-block:40px 48px}
               <li><span class="d">16 ก.ย. 2569</span>การวิจัยและพัฒนา (R&amp;D) คุณภาพการเรียนการสอน เส้นทางสู่ผลงานทางวิชาการระดับครูเชี่ยวชาญ</li>
               <li><span class="d">19–22 มิ.ย. 2569</span>ประชุมสัมมนาทางวิชาการ “โอกาสและความเสี่ยงของ AI ต่อเยาวชน” สพฐ. ร่วมกับ สภาผู้ปกครองและครูแห่งประเทศไทย ณ ศูนย์ประชุม NICE<button type="button" class="lnk" data-pv="docs/cert/cert-2569-06-ai-youth.jpg" data-title="ประชุมสัมมนาทางวิชาการ “โอกาสและความเสี่ยงของ AI ต่อเยาวชน” (AI: Opportunities and Threats to Youth)" data-group="อบรมและเกียรติบัตร">ดูเกียรติบัตร</button></li>
             <li><span class="d">4 ก.พ. 2569</span>RESEARCH TO SUCCESS: เส้นทางสู่ครูเชี่ยวชาญด้วยการตีพิมพ์ผลงานวิชาการระดับมาตรฐาน</li>
-            <li><span class="d">23–24 มิ.ย. 2568</span>ธรรมนาวา “วัง” To ME การนิเทศความรู้และแนวปฏิบัติจิตศึกษา (Mind Education)</li>
+            <li><span class="d">21–22 มิ.ย. 2568</span>โครงการพุทธนวัตกรรม ธรรมนาวา “วัง” To ME ความรู้และแนวปฏิบัติสู่จิตศึกษา (Mind Education) สำหรับครู (16 ชั่วโมง)</li>
             <li><span class="d">ปีการศึกษา 2567</span>AI เพื่อพัฒนาสื่อและการจัดการเรียนรู้ · Education Innovation Best Practices · ฝึกหัวใจให้เห็นหัวใจ (หลักสูตรละ 8 ชั่วโมง)</li>
             <li><span class="d">ปีการศึกษา 2566</span>Design-Based STEM Education · การวัดและประเมินผลการเรียนรู้ตัวชี้วัดระหว่างทางและปลายทาง · ครูไทยยุคใหม่ เข้าใจการเงิน</li>
+            <li><span class="d">ประวัติการอบรมทั้งหมด</span><a href="#trainings">ดูตารางการอบรม 20 หลักสูตร รวม 186 ชั่วโมง</a></li>
           </ul>
+        </div>
+      </div>
+      <div class="orders-block" id="trainings">
+        <div class="orders-head">
+          <div class="eyebrow">Training Record</div>
+          <h3>ประวัติการเข้ารับการฝึกอบรม</h3>
+          <p>รายการการอบรมที่รายงานไว้ในระบบ PROT CARE ของโรงเรียนพรตพิทยพยัต จำนวนชั่วโมงตามที่ลงในระบบ เรียงจากล่าสุด</p>
+        </div>
+        <div class="panel">
+          <div class="tbl-wrap">
+            <table class="train-tbl">
+              <thead><tr><th>วันที่</th><th>หลักสูตร / หัวข้อ</th><th>ผู้จัด / สถานที่</th><th>ชั่วโมง</th></tr></thead>
+              <tbody>
+                <tr><td class="code">23 และ 25 ก.ย. 2569</td><td>อบรมเชิงปฏิบัติการ “จิตวิทยาการสื่อสาร เพื่อดูแลสุขภาพใจนักเรียนและตนเอง”</td><td>โรงเรียนพรตพิทยพยัต ร่วมกับ โรงพยาบาลพระจอมเกล้าเจ้าคุณทหาร</td><td>16</td></tr>
+                <tr><td class="code">16 ก.ย. 2569</td><td>อบรมเชิงปฏิบัติการการวิจัยและพัฒนา (R&amp;D) คุณภาพการเรียนการสอน : เส้นทางสู่ผลงานทางวิชาการระดับครูเชี่ยวชาญ</td><td>โรงเรียนพรตพิทยพยัต</td><td>8</td></tr>
+                <tr><td class="code">7 ก.ค. 2569</td><td>อบรมเชิงปฏิบัติการการขับเคลื่อนการยกระดับคุณภาพการจัดการศึกษาระดับมัธยมศึกษา ผ่านกระบวนการพัฒนาหลักสูตรและระบบประกันคุณภาพสู่โรงเรียนมาตรฐานสากล</td><td>สพม.กรุงเทพมหานคร เขต 2 ร่วมกับเครือข่ายส่งเสริมประสิทธิภาพการจัดการมัธยมศึกษากรุงเทพมหานคร กลุ่ม 2 · ณ โรงเรียนพรตพิทยพยัต</td><td>8</td></tr>
+                <tr><td class="code">19–22 มิ.ย. 2569</td><td>ประชุมสัมมนาทางวิชาการ AI: Opportunities and Threats to Youth “โอกาสและความเสี่ยงของ AI ต่อเยาวชน”</td><td>สภาผู้ปกครองและครูแห่งประเทศไทย · ณ ศูนย์ประชุมนานาชาตินงนุชพัทยา (NICE) จังหวัดชลบุรี</td><td>8</td></tr>
+                <tr><td class="code">8 พ.ค. 2569</td><td>อบรมเชิงปฏิบัติการ “สุขดี สำเร็จได้ในชีวิตราชการ”</td><td>โรงเรียนพรตพิทยพยัต</td><td>8</td></tr>
+                <tr><td class="code">7 เม.ย. 2569</td><td>อบรมเชิงปฏิบัติการ “การพัฒนาคุณธรรม จริยธรรมเพื่อส่งเสริมประสิทธิภาพในการปฏิบัติงานอย่างมืออาชีพ”</td><td>โรงเรียนพรตพิทยพยัต · ณ วัดศรีรัตนธรรมาราม จังหวัดสมุทรปราการ</td><td>8</td></tr>
+                <tr><td class="code">26 ต.ค. 2568</td><td>Canva for Beginners โครงการ KMITL MASTERCLASS</td><td>สถาบันเทคโนโลยีพระจอมเกล้าเจ้าคุณทหารลาดกระบัง · ออนไลน์ผ่านแพลตฟอร์ม KLIX</td><td>8</td></tr>
+                <tr><td class="code">9 ต.ค. 2568</td><td>อบรมเชิงปฏิบัติการ “การพัฒนาเด็กยุคใหม่อย่างเข้าใจอารมณ์ และสังคม”</td><td>โรงเรียนพรตพิทยพยัต</td><td>8</td></tr>
+                <tr><td class="code">3 ต.ค. 2568</td><td>อบรมเชิงปฏิบัติการ “การพัฒนาคุณภาพการศึกษาและทักษะแห่งอนาคตอย่างยั่งยืน”</td><td>โรงเรียนพรตพิทยพยัต ร่วมกับ สำนักการเรียนรู้ตลอดชีวิตพระจอมเกล้าเจ้าคุณทหารลาดกระบัง</td><td>2</td></tr>
+                <tr><td class="code">17 ส.ค. 2568</td><td>อบรมเชิงปฏิบัติการสำหรับครูเพื่อพัฒนาการใช้งานปัญญาประดิษฐ์สำหรับวิเคราะห์ข้อมูลผู้เรียน</td><td>มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี</td><td>8</td></tr>
+                <tr><td class="code">21–22 มิ.ย. 2568</td><td>โครงการพุทธนวัตกรรม ธรรมนาวา “วัง” To ME ความรู้และแนวปฏิบัติสู่จิตศึกษา (Mind Education) สำหรับครู</td><td>บัณฑิตวิทยาลัย มหาวิทยาลัยมหาจุฬาลงกรณราชวิทยาลัย ร่วมกับ มูลนิธิธรรมนาวา สักขาลัย · ณ โรงเรียนวัดสุทธิวราราม กรุงเทพมหานคร</td><td>16</td></tr>
+                <tr><td class="code">7 มิ.ย. 2568</td><td>อบรมครู Trainer “Smart Energy Leadership” ปลุกพลังเปลี่ยน สู่อนาคตที่ยั่งยืน</td><td>คณะครุศาสตร์อุตสาหกรรมและเทคโนโลยี มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี ร่วมกับ กองทุนพัฒนาไฟฟ้า สำนักงาน กกพ.</td><td>8</td></tr>
+                <tr><td class="code">7 พ.ค. 2568</td><td>ฝึกอบรม “การพัฒนาบุคลิกภาพเชิงดิจิทัลจากภายในสู่ภายนอก” DIGITAL PERSONALITY INSIDE OUT</td><td>โรงเรียนพรตพิทยพยัต</td><td>8</td></tr>
+                <tr><td class="code">10 มี.ค. 2568</td><td>อบรมเชิงปฏิบัติการ การเขียนข้อตกลงในการพัฒนางาน (Performance Agreement : PA) และประเด็นท้าทาย</td><td>โรงเรียนพรตพิทยพยัต</td><td>8</td></tr>
+                <tr><td class="code">8–9 มี.ค. 2568</td><td>อบรมกลุ่มสัมพันธ์และการแลกเปลี่ยนเรียนรู้แนวปฏิบัติที่เป็นเลิศ และศึกษาดูงาน ณ โรงเรียนระยองปัญญานุกูล</td><td>โรงเรียนพรตพิทยพยัต · จังหวัดระยอง และจังหวัดชลบุรี</td><td>16</td></tr>
+                <tr><td class="code">7 มี.ค. 2568</td><td>อบรมเชิงปฏิบัติการ “Education Innovation Best Practices สร้างสรรค์นวัตกรรมการเรียนรู้ยุคใหม่”</td><td>สพม.กรุงเทพมหานคร เขต 2 · ณ โรงเรียนพรตพิทยพยัต</td><td>8</td></tr>
+                <tr><td class="code">28 ต.ค. 2567</td><td>อบรมเชิงปฏิบัติการ “ฝึกหัวใจให้เห็นหัวใจ”</td><td>โรงเรียนพรตพิทยพยัต</td><td>8</td></tr>
+                <tr><td class="code">4 ต.ค. 2567</td><td>อบรมเชิงปฏิบัติการ “AI เพื่อพัฒนาสื่อและการจัดการเรียนรู้”</td><td>มหาวิทยาลัยศรีปทุม และ โรงเรียนพรตพิทยพยัต</td><td>8</td></tr>
+                <tr><td class="code">3 ต.ค. 2567</td><td>อบรมศึกษาดูงาน “การพึ่งพาตนเองและแก้ปัญหาตามภูมิสังคม”</td><td>ศูนย์ฝึกโรงเรียนจิตอาสา 904</td><td>8</td></tr>
+                <tr><td class="code">3 เม.ย. 2567</td><td>อบรมและศึกษาดูงาน ครูและบุคลากร</td><td>โรงเรียนพรตพิทยพยัต · ณ โรงเรียนบ้านสวน (จั่นอนุสรณ์) และโรงเรียนในจังหวัดชลบุรี</td><td>16</td></tr>
+                <tr class="tl-total"><td class="code"></td><td>รวม 20 หลักสูตร</td><td></td><td>186</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
       <div class="orders-block" id="school-orders">
