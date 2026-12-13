@@ -902,6 +902,36 @@ html[data-route="pending"] main{visibility:hidden}
 .pgnav .pg-prev{border-right:4px solid var(--line-strong)}
 @media (max-width:560px){.pgnav{grid-template-columns:1fr}}
 
+/* ---------- home: intro clip ---------- */
+section.ic{padding-block:30px 22px}
+.ic-grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:22px;align-items:start}
+.ic-player{position:relative;aspect-ratio:16/9;background:#0f0e17;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+.ic-player video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#0f0e17}
+.ic-cover{display:none}
+.js .ic-cover{display:block;position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none}
+.js .ic-player.on .ic-cover{display:none}
+.ic-cover .vplay{left:47.5%;top:69%;bottom:auto;transform:translate(-50%,-50%);font-size:1.02rem;padding:11px 24px;background:#22134C;border-color:rgba(255,255,255,.7);box-shadow:0 6px 22px rgba(0,0,0,.35)}
+.ic-cover:hover .vplay{background:#4A2C8F;transform:translate(-50%,-50%) scale(1.05)}
+.ic-cover .vlen{right:12px;bottom:12px;font-size:.76rem;padding:3px 8px}
+@media (max-width:700px){.ic-cover .vplay{left:50%;top:11%;font-size:.84rem;padding:6px 16px}}
+.ic-side{align-self:stretch;padding:16px 18px 6px;border-left:4px solid var(--gold);display:flex;flex-direction:column;min-width:0}
+.ic-side>p{font-size:.84rem;color:var(--muted);line-height:1.55;margin:4px 0 0}
+.ic-list{list-style:none;margin:12px 0 0;padding:0;border-top:1.5px solid var(--ink);flex:1;display:flex;flex-direction:column}
+.ic-list li{flex:1;display:flex;align-items:stretch;gap:8px;border-bottom:1px solid var(--line);min-width:0}
+.ic-list li:last-child{border-bottom:0}
+.ic-list button{all:unset;box-sizing:border-box;flex:1;min-width:0;display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;align-items:center;padding:8px 0 8px 8px;margin-left:-8px;cursor:pointer;font-size:.93rem;font-weight:500;line-height:1.45;border-left:3px solid transparent;transition:border-color .2s,background .2s}
+.ic-list button:focus-visible{outline:2px solid var(--violet);outline-offset:-2px}
+.ic-list .t{font-family:var(--font-mono);font-size:.76rem;color:var(--gold)}
+.ic-list button:hover .n{color:var(--violet);text-decoration:underline;text-underline-offset:3px}
+.ic-list li.on button{border-left-color:var(--violet);background:var(--violet-soft)}
+.ic-list li.on .n{color:var(--violet);font-weight:600}
+.ic-list a{align-self:center;flex:none;font-size:.78rem;white-space:nowrap;color:var(--muted);text-decoration:none;padding:4px 0 4px 4px}
+.ic-list a:hover{color:var(--violet);text-decoration:underline}
+.btn.clip{background:var(--gold-soft);border-color:var(--gold);color:var(--ink)}
+.btn.clip:hover{background:var(--gold);color:var(--paper)}
+@media (max-width:1040px){.ic-grid{grid-template-columns:1fr}.ic-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}.ic-list li:nth-last-child(2){border-bottom:0}}
+@media (max-width:620px){.ic-list{grid-template-columns:1fr}.ic-list li:nth-last-child(2){border-bottom:1px solid var(--line)}.ic-side{padding:14px 14px 4px}}
+
 /* ---------- home: overview ---------- */
 section.ov{padding-block:26px 40px}
 .ov-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
@@ -1085,7 +1115,7 @@ footer .copy button{font:inherit;font-size:.72rem;letter-spacing:.06em;padding:3
     <div class="menu-top"><div class="eyebrow">Site Map · สารบัญเว็บไซต์</div><button type="button" id="menuClose">ปิด</button></div>
     <label class="menu-q"><span>ค้นหาทั้งเว็บไซต์</span><input type="search" id="siteQ" placeholder="พิมพ์คำค้น เช่น SmartVibe เกียรติบัตร ตารางสอน" autocomplete="off"></label>
     <div class="menu-res" id="siteRes" hidden aria-live="polite"></div>
-    <div class="menu-grid"><div class="menu-col"><a class="menu-h" href="#top"><span>00</span>หน้าแรก</a><ul><li><a href="#overview">ภาพรวมในหนึ่งหน้า</a></li><li><a href="#highlights">ผลงานเด่นล่าสุด</a></li><li><a href="#chapters">สารบัญเว็บไซต์</a></li><li><a href="#journey">ย้อนดูเส้นทางผ่านภาพกิจกรรม</a></li></ul></div><div class="menu-col"><a class="menu-h" href="#about"><span>01</span>เกี่ยวกับครูนพพล</a><ul><li><a href="#profile">ประวัติและการศึกษา</a></li><li><a href="#career">เส้นทางรับราชการ</a></li><li><a href="#praneet">ผลงานสมัยประณีตวิทยาคม</a></li><li><a href="#pn-photos">ภาพหลักฐานสมัยประณีตวิทยาคม</a></li></ul></div><div class="menu-col"><a class="menu-h" href="#learning"><span>02</span>การจัดการเรียนรู้และดูแลนักเรียน</a><ul><li><a href="#teaching">รายวิชาและผลสัมฤทธิ์</a></li><li><a href="#timetable">ตารางสอน 2/2569</a></li><li><a href="#online-systems">ระบบการเรียนรู้ออนไลน์</a></li><li><a href="#homeroom">ดูแลนักเรียน ม.5/4</a></li></ul></div><div class="menu-col"><a class="menu-h" href="#evidence"><span>03</span>เอกสารประกอบการประเมิน</a><ul><li><a href="#active-plan">แผน Active Learning</a></li><li><a href="#semester">เอกสารรายภาคเรียน</a></li><li><a href="#khs3">ผลงาน คศ.3</a></li><li><a href="#archive">คลังเอกสารทุกภาคเรียน</a></li></ul></div><div class="menu-col"><a class="menu-h" href="#innovation"><span>04</span>ผลงาน นวัตกรรม และงานวิจัย</a><ul><li><a href="#works">ผลงานเด่น iEXP Model</a></li><li><a href="#works-more">ระบบงานและสิ่งประดิษฐ์</a></li><li><a href="#research">วิจัยและนวัตกรรม</a></li></ul></div><div class="menu-col"><a class="menu-h" href="#recognition"><span>05</span>รางวัลและเกียรติบัตร</a><ul><li><a href="#awards">รางวัลและการยกย่อง</a></li><li><a href="#competitions">การเข้าร่วมการแข่งขัน</a></li><li><a href="#certs">เกียรติบัตรและเอกสารรับรอง</a></li></ul></div><div class="menu-col"><a class="menu-h" href="#profession"><span>06</span>บทบาทวิชาชีพ</a><ul><li><a href="#development">วิทยากรและคณะทำงาน</a></li><li><a href="#trainings">ประวัติการอบรม</a></li><li><a href="#school-orders">บทบาทตามคำสั่งโรงเรียน</a></li></ul></div><div class="menu-col"><a class="menu-h" href="#media"><span>07</span>ภาพกิจกรรมและวิดีโอ</a><ul><li><a href="#gallery">ภาพกิจกรรม</a></li><li><a href="#youtube">วิดีโอ</a></li></ul></div></div>
+    <div class="menu-grid"><div class="menu-col"><a class="menu-h" href="#top"><span>00</span>หน้าแรก</a><ul><li><a href="#intro-clip">คลิปแนะนำตัว 2 นาที</a></li><li><a href="#overview">ภาพรวมในหนึ่งหน้า</a></li><li><a href="#highlights">ผลงานเด่นล่าสุด</a></li><li><a href="#chapters">สารบัญเว็บไซต์</a></li><li><a href="#journey">ย้อนดูเส้นทางผ่านภาพกิจกรรม</a></li></ul></div><div class="menu-col"><a class="menu-h" href="#about"><span>01</span>เกี่ยวกับครูนพพล</a><ul><li><a href="#profile">ประวัติและการศึกษา</a></li><li><a href="#career">เส้นทางรับราชการ</a></li><li><a href="#praneet">ผลงานสมัยประณีตวิทยาคม</a></li><li><a href="#pn-photos">ภาพหลักฐานสมัยประณีตวิทยาคม</a></li></ul></div><div class="menu-col"><a class="menu-h" href="#learning"><span>02</span>การจัดการเรียนรู้และดูแลนักเรียน</a><ul><li><a href="#teaching">รายวิชาและผลสัมฤทธิ์</a></li><li><a href="#timetable">ตารางสอน 2/2569</a></li><li><a href="#online-systems">ระบบการเรียนรู้ออนไลน์</a></li><li><a href="#homeroom">ดูแลนักเรียน ม.5/4</a></li></ul></div><div class="menu-col"><a class="menu-h" href="#evidence"><span>03</span>เอกสารประกอบการประเมิน</a><ul><li><a href="#active-plan">แผน Active Learning</a></li><li><a href="#semester">เอกสารรายภาคเรียน</a></li><li><a href="#khs3">ผลงาน คศ.3</a></li><li><a href="#archive">คลังเอกสารทุกภาคเรียน</a></li></ul></div><div class="menu-col"><a class="menu-h" href="#innovation"><span>04</span>ผลงาน นวัตกรรม และงานวิจัย</a><ul><li><a href="#works">ผลงานเด่น iEXP Model</a></li><li><a href="#works-more">ระบบงานและสิ่งประดิษฐ์</a></li><li><a href="#research">วิจัยและนวัตกรรม</a></li></ul></div><div class="menu-col"><a class="menu-h" href="#recognition"><span>05</span>รางวัลและเกียรติบัตร</a><ul><li><a href="#awards">รางวัลและการยกย่อง</a></li><li><a href="#competitions">การเข้าร่วมการแข่งขัน</a></li><li><a href="#certs">เกียรติบัตรและเอกสารรับรอง</a></li></ul></div><div class="menu-col"><a class="menu-h" href="#profession"><span>06</span>บทบาทวิชาชีพ</a><ul><li><a href="#development">วิทยากรและคณะทำงาน</a></li><li><a href="#trainings">ประวัติการอบรม</a></li><li><a href="#school-orders">บทบาทตามคำสั่งโรงเรียน</a></li></ul></div><div class="menu-col"><a class="menu-h" href="#media"><span>07</span>ภาพกิจกรรมและวิดีโอ</a><ul><li><a href="#gallery">ภาพกิจกรรม</a></li><li><a href="#youtube">วิดีโอ</a></li></ul></div></div>
     <div class="menu-foot"><a href="tasks.html">ติดตามงานของครู</a><a href="#contact">ช่องทางติดต่อ</a><button type="button" data-theme-toggle>สลับเป็นโหมดมืด</button></div>
   </div>
 </div>
@@ -1109,6 +1139,7 @@ footer .copy button{font:inherit;font-size:.72rem;letter-spacing:.06em;padding:3
             <p class="src">หลักคิดของนวัตกรรม iEXP Model ให้นักเรียนลงมือทดลองจนเห็นปรากฏการณ์ ก่อนสังเคราะห์ความสัมพันธ์ <span class="eq">R = ρL/A</span> ได้ด้วยตนเอง</p>
           </div>
           <div class="actions hi" style="--hd:.7s">
+            <a class="btn clip" href="#intro-clip" data-ic-play>ชมคลิปแนะนำตัว 2 นาที</a>
             <a class="btn primary" href="#active-plan">แผนการสอน Active Learning</a>
             <a class="btn ghost" href="#semester">เอกสารประกอบการประเมิน 2/2569</a>
             <a class="btn ghost" href="#works">ดูผลงานเด่น</a>
@@ -1127,6 +1158,29 @@ footer .copy button{font:inherit;font-size:.72rem;letter-spacing:.06em;padding:3
         <div><dt>วุฒิการศึกษาสูงสุด</dt><dd>กศ.ม. การวัด ประเมิน และวิจัยการศึกษา มศว</dd></div>
         <div><dt>ความเชี่ยวชาญ</dt><dd>ฟิสิกส์ · การวัดและประเมินผล · STEM และ IS</dd></div>
       </dl>
+    </div>
+  </section>
+
+  <!-- ===== INTRO CLIP ===== -->
+  <section class="block ic" id="intro-clip">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="scale" aria-hidden="true"></div>
+        <div class="eyebrow">Intro Clip · 2 นาที 18 วินาที</div>
+        <h2>รู้จักครูต้นใน 2 นาที</h2>
+        <p>คลิปสรุปประวัติ การจัดการเรียนรู้ นวัตกรรม และรางวัลของครูนพพล ภาณุสุวัฒน์ จากข้อมูลในเว็บไซต์นี้ มีคำบรรยายในคลิป ชมจบแล้วเลื่อนลงไปดูรายละเอียดพร้อมหลักฐานได้ทุกหัวข้อ</p>
+      </div>
+      <div class="ic-grid">
+        <div class="ic-player" id="icPlayer">
+          <video id="icVideo" controls playsinline preload="none" poster="assets/video/intro-kru-ton.jpg" width="1280" height="720" aria-label="คลิปแนะนำครูนพพล ภาณุสุวัฒน์ ความยาว 2 นาที 18 วินาที"><source src="assets/video/intro-kru-ton.mp4" type="video/mp4">เบราว์เซอร์นี้เล่นวิดีโอไม่ได้ <a href="assets/video/intro-kru-ton.mp4">เปิดไฟล์คลิป</a></video>
+          <button type="button" class="vthumb ic-cover" id="icCover" aria-label="เล่นคลิปแนะนำครูนพพล ภาณุสุวัฒน์ ความยาว 2 นาที 18 วินาที"><img src="assets/video/intro-kru-ton.jpg" alt="" width="1280" height="720" decoding="async"><span class="vplay">ชมคลิปแนะนำตัว</span><span class="vlen">2:18</span></button>
+        </div>
+        <div class="ic-side panel">
+          <div class="eyebrow">ในคลิปนี้</div>
+          <p>กดที่หัวข้อเพื่อข้ามไปยังช่วงที่สนใจ</p>
+          <ol class="ic-list" id="icList"><li><button type="button" data-t="0" aria-label="เล่นคลิปช่วง เปิดเรื่อง ประสบการณ์ต้องมาก่อนสมการ เริ่มนาทีที่ 0:00"><span class="t">0:00</span><span class="n">เปิดเรื่อง ประสบการณ์ต้องมาก่อนสมการ</span></button></li><li><button type="button" data-t="8.4" aria-label="เล่นคลิปช่วง แนะนำตัวครูต้น เริ่มนาทีที่ 0:08"><span class="t">0:08</span><span class="n">แนะนำตัวครูต้น</span></button><a href="#profile" aria-label="ดูรายละเอียดเรื่อง แนะนำตัวครูต้น ในเว็บไซต์">รายละเอียด</a></li><li><button type="button" data-t="18.3" aria-label="เล่นคลิปช่วง เส้นทางครู พ.ศ. 2557–2568 เริ่มนาทีที่ 0:18"><span class="t">0:18</span><span class="n">เส้นทางครู พ.ศ. 2557–2568</span></button><a href="#career" aria-label="ดูรายละเอียดเรื่อง เส้นทางครู พ.ศ. 2557–2568 ในเว็บไซต์">รายละเอียด</a></li><li><button type="button" data-t="41.9" aria-label="เล่นคลิปช่วง นวัตกรรม iEXP Model และ Best Practice เริ่มนาทีที่ 0:42"><span class="t">0:42</span><span class="n">นวัตกรรม iEXP Model และ Best Practice</span></button><a href="#works" aria-label="ดูรายละเอียดเรื่อง นวัตกรรม iEXP Model และ Best Practice ในเว็บไซต์">รายละเอียด</a></li><li><button type="button" data-t="66.8" aria-label="เล่นคลิปช่วง ระบบวัดผลดิจิทัลของโรงเรียน เริ่มนาทีที่ 1:07"><span class="t">1:07</span><span class="n">ระบบวัดผลดิจิทัลของโรงเรียน</span></button><a href="#works-more" aria-label="ดูรายละเอียดเรื่อง ระบบวัดผลดิจิทัลของโรงเรียน ในเว็บไซต์">รายละเอียด</a></li><li><button type="button" data-t="83.0" aria-label="เล่นคลิปช่วง การดูแลช่วยเหลือนักเรียน เริ่มนาทีที่ 1:23"><span class="t">1:23</span><span class="n">การดูแลช่วยเหลือนักเรียน</span></button><a href="#homeroom" aria-label="ดูรายละเอียดเรื่อง การดูแลช่วยเหลือนักเรียน ในเว็บไซต์">รายละเอียด</a></li><li><button type="button" data-t="96.2" aria-label="เล่นคลิปช่วง สิ่งประดิษฐ์ของนักเรียน เริ่มนาทีที่ 1:36"><span class="t">1:36</span><span class="n">สิ่งประดิษฐ์ของนักเรียน</span></button><a href="#w-smartvibe" aria-label="ดูรายละเอียดเรื่อง สิ่งประดิษฐ์ของนักเรียน ในเว็บไซต์">รายละเอียด</a></li><li><button type="button" data-t="112.7" aria-label="เล่นคลิปช่วง รางวัลและการยกย่อง เริ่มนาทีที่ 1:53"><span class="t">1:53</span><span class="n">รางวัลและการยกย่อง</span></button><a href="#awards" aria-label="ดูรายละเอียดเรื่อง รางวัลและการยกย่อง ในเว็บไซต์">รายละเอียด</a></li></ol>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2019,7 +2073,7 @@ footer .copy button{font:inherit;font-size:.72rem;letter-spacing:.06em;padding:3
           <li data-l="area"><span class="y">2568</span><div><h3>ระดับดีเยี่ยม ประเภทรางวัลครูผู้สอน ด้านนวัตกรรมการจัดการเรียนรู้ Active Learning กลุ่มสาระการเรียนรู้วิทยาศาสตร์</h3><p>การประกวดผลการปฏิบัติที่เป็นเลิศ (Best Practice) ตามนโยบาย “เรียนดี มีความสุข” เพื่อพัฒนาคุณภาพการศึกษา สู่องค์กรแห่งนวัตกรรม “BKK 2 Educational Innovation” สหวิทยาเขตวชิรบูรพา สพม.กรุงเทพมหานคร เขต 2 ปีการศึกษา 2568</p><span class="lvl area">ระดับสหวิทยาเขต</span></div></li>
           <li data-l="school"><span class="y">2568</span><div data-seq="กิจกรรมเชิดชูเกียรติ เพชรแห่งพรต ปีการศึกษา 2568"><h3>โล่ “ครูดีในดวงใจเพื่อนครู” อันดับที่ 1 และเหรียญ “ครูดีในดวงใจนักเรียน” ระดับชั้น ม.5 อันดับที่ 2</h3><p>กิจกรรมเชิดชูเกียรติ “เพชรแห่งพรต” ปีการศึกษา 2568 โรงเรียนพรตพิทยพยัต</p><span class="lvl">ระดับโรงเรียน</span><button type="button" class="lnk" data-full="assets/img/g/2568-2b_002.jpg" data-cap="รับโล่รางวัลเชิดชูเกียรติ เพชรแห่งพรต ปีการศึกษา 2568">ดูภาพรับโล่</button><button type="button" class="lnk" data-full="assets/img/g/2568-2b_025.jpg" data-cap="พิธีมอบโล่รางวัลเชิดชูเกียรติ เพชรแห่งพรต">ดูภาพพิธีมอบรางวัล</button></div></li>
           <li data-l="school"><span class="y">2567</span><div data-seq="กิจกรรมเชิดชูเกียรติ เพชรแห่งพรต ปีการศึกษา 2567"><h3>โล่ “ครูดีในดวงใจเพื่อนครู” อันดับที่ 1 และ “ครูดีในดวงใจนักเรียน” ระดับชั้น ม.5</h3><p>กิจกรรมเชิดชูเกียรติ “เพชรแห่งพรต” ปีการศึกษา 2567</p><span class="lvl">ระดับโรงเรียน</span><button type="button" class="lnk" data-full="assets/img/g/2567-2-f001.jpg" data-cap="โล่เกียรติคุณ ครูดีในดวงใจเพื่อนครู กิจกรรมเชิดชูเกียรติ เพชรแห่งพรต ปีการศึกษา 2567">ดูภาพโล่</button><button type="button" class="lnk" data-full="assets/img/g/2567-2-f064.jpg" data-cap="รับโล่ในกิจกรรมเชิดชูเกียรติ เพชรแห่งพรต ปีการศึกษา 2567">ดูภาพรับโล่</button></div></li>
-          <li data-l="school"><span class="y">2566</span><div><h3>รางวัลครูดีในดวงใจเพื่อนครู และรางวัลหัวหน้าระดับยอดเยี่ยม</h3><p>กิจกรรมเชิดชูเกียรติ “เพชรแห่งพรต” ปีการศึกษา 2566</p><span class="lvl">ระดับโรงเรียน</span></div></li>
+          <li data-l="school"><span class="y">2566</span><div><h3>รางวัลครูดีในดวงใจเพื่อนครู อันดับที่ 1 และรางวัลหัวหน้าระดับยอดเยี่ยม</h3><p>กิจกรรมเชิดชูเกียรติ “เพชรแห่งพรต” ปีการศึกษา 2566</p><span class="lvl">ระดับโรงเรียน</span></div></li>
           <li data-l="school"><span class="y">2565</span><div><h3>ได้รับการคัดเลือกเป็น “ครูในดวงใจ” ประจำปีการศึกษา 2565</h3><p>โรงเรียนพรตพิทยพยัต</p><span class="lvl">ระดับโรงเรียน</span><button type="button" class="lnk" data-pv="https://drive.google.com/file/d/1RUsB0GCUOedItsyf3D5LcSAhw-LtugtB/view" aria-label="ดูเกียรติบัตร ครูในดวงใจ ประจำปีการศึกษา 2565">ดูเกียรติบัตร</button></div></li>
           <li class="era">ช่วงรับราชการที่โรงเรียนประณีตวิทยาคม จังหวัดตราด<a href="#praneet">ดูผลงานทั้งหมดของช่วงนี้</a></li>
           <li data-l="area"><span class="y">2563</span><div><h3>ชนะเลิศ ผลงานการจัดการเรียนรู้โดยใช้โครงงานเป็นฐาน (PBL)</h3><p>การประกวดผลงานการพัฒนาผู้เรียนให้มีทักษะแห่งศตวรรษที่ 21 มหกรรมวิชาการ Success Story SESA 17 Symposium 2020 · 88.33 คะแนน ระดับดีเยี่ยม</p><span class="lvl area">ระดับเขตพื้นที่</span><button type="button" class="lnk" data-pv="docs/cert/cert-2563-ssss2020-21st-skills.jpg" data-title="รางวัลชนะเลิศ (คุณภาพระดับดีเยี่ยม) การคัดเลือกผลงานการพัฒนาผู้เรียนให้มีทักษะแห่งศตวรรษที่ 21" data-group="ผลงานสมัยโรงเรียนประณีตวิทยาคม · รางวัลและการยกย่อง" aria-label="ดูเกียรติบัตร รางวัลชนะเลิศ (คุณภาพระดับดีเยี่ยม) การคัดเลือกผลงานการพัฒนาผู้เรียนให้มีทักษะแห่งศตวรรษที่ 21">ดูเกียรติบัตร</button><button type="button" class="lnk" data-zoom="assets/img/praneet/p75.jpg" data-cap="SSSS 2020 · ชนะเลิศ · ผลงานการพัฒนาผู้เรียนให้มีทักษะในศตวรรษที่ 21 ด้วยกิจกรรม PBL กิจกรรมสร้างสุขด้วยสติในโรงเรียน และหลักสูตรสถานศึกษาทุเรียนประณีต ได้ 88.33 คะแนน ระดับดีเยี่ยม ลำดับที่ 1">ดูผลการคัดเลือก</button></div></li>
@@ -2355,7 +2409,7 @@ footer .copy button{font:inherit;font-size:.72rem;letter-spacing:.06em;padding:3
       </ul>
     </div>
     <div class="fmap"><b>หมวดในเว็บไซต์</b><a href="#top">หน้าแรก</a><a href="#about">เกี่ยวกับครูนพพล</a><a href="#learning">การจัดการเรียนรู้และดูแลนักเรียน</a><a href="#evidence">เอกสารประกอบการประเมิน</a><a href="#innovation">ผลงาน นวัตกรรม และงานวิจัย</a><a href="#recognition">รางวัลและเกียรติบัตร</a><a href="#profession">บทบาทวิชาชีพ</a><a href="#media">ภาพกิจกรรมและวิดีโอ</a><a href="tasks.html">ติดตามงานของครู</a></div>
-    <div class="copy"><span>ปรับปรุงข้อมูลล่าสุด 12 ธันวาคม 2569</span><button type="button" data-theme-toggle>สลับเป็นโหมดมืด</button></div>
+    <div class="copy"><span>ปรับปรุงข้อมูลล่าสุด 13 ธันวาคม 2569</span><button type="button" data-theme-toggle>สลับเป็นโหมดมืด</button></div>
   </div>
 </footer>
 <button type="button" class="totop" id="toTop" aria-label="กลับขึ้นด้านบน">ขึ้นด้านบน</button>
@@ -2522,6 +2576,30 @@ footer .copy button{font:inherit;font-size:.72rem;letter-spacing:.06em;padding:3
   document.addEventListener('click',function(e){var b=e.target.closest('[data-yt]');if(!b)return;e.preventDefault();vdOpen(b.dataset.yt,b.dataset.title);});
   document.getElementById('vdClose').addEventListener('click',vdClose);
   vd.addEventListener('click',function(e){if(e.target===vd)vdClose();});
+
+  /* ---------- intro clip on the home page (self-hosted video) ---------- */
+  (function(){
+    var v=document.getElementById('icVideo');if(!v)return;
+    var box=document.getElementById('icPlayer'),items=[].slice.call(document.querySelectorAll('#icList li')),
+        marks=items.map(function(li){return +li.querySelector('button').dataset.t;});
+    function play(t){
+      box.classList.add('on');
+      if(t!=null){if(v.readyState>=1)v.currentTime=t;else{var f=function(){v.removeEventListener('loadedmetadata',f);v.currentTime=t;};v.addEventListener('loadedmetadata',f);}}
+      var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});
+    }
+    function mark(){var c=v.currentTime+.05,on=-1;if(box.classList.contains('on'))marks.forEach(function(m,i){if(m<=c)on=i;});
+      items.forEach(function(li,i){li.classList.toggle('on',i===on);});}
+    document.getElementById('icCover').addEventListener('click',function(){play(null);v.focus();});
+    document.getElementById('icList').addEventListener('click',function(e){var b=e.target.closest('button[data-t]');if(b)play(+b.dataset.t);});
+    document.addEventListener('click',function(e){
+      if(e.target.closest('[data-ic-play]'))play(null);
+      else if(!v.paused&&e.target.closest('[data-yt]'))v.pause();
+    });
+    v.addEventListener('timeupdate',mark);v.addEventListener('seeked',mark);
+    v.addEventListener('play',function(){box.classList.add('on');});
+    v.addEventListener('ended',function(){box.classList.remove('on');mark();});
+    window.addEventListener('hashchange',function(){setTimeout(function(){var pg=v.closest('.page');if(!v.paused&&pg&&!pg.classList.contains('is-on'))v.pause();},0);});
+  })();
   document.addEventListener('keydown',function(e){if(!vd.hidden&&e.key==='Escape')vdClose();});
 
   /* ---------- motion: reveal on scroll, count-up, progress ---------- */

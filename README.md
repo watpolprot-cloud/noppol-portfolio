@@ -14,6 +14,7 @@
 - `assets/img/c/` ภาพย่อสำหรับการ์ดหน้าแรกและแถบหัวหมวด
 - `assets/img/praneet/` ภาพหลักฐานสมัยโรงเรียนประณีตวิทยาคม
 - `assets/prev/` ภาพตัวอย่างเอกสาร (t.jpg = ภาพปก, p*.jpg = หน้าตัวอย่าง)
+- `assets/video/` คลิปแนะนำตัวในหน้าแรก (`intro-kru-ton.mp4` ขนาด 720p และภาพปก `intro-kru-ton.jpg`) เปลี่ยนคลิปได้โดยวางไฟล์ชื่อเดิมทับ ถ้าความยาวหรือช่วงของคลิปเปลี่ยน ให้แก้เวลา `data-t` (วินาที) ในรายการ `ol#icList` ด้วย
 - `docs/` เอกสารประกอบการประเมินและเกียรติบัตร (PDF/JPG)
 - `docs/works/` เอกสารผลงานฉบับเผยแพร่บนเว็บ (ปิดข้อมูลส่วนบุคคลแล้ว) · `docs/poster/` โปสเตอร์ผลงานขนาดเต็ม (ปิดชื่อนักเรียนแล้ว)
 
@@ -23,7 +24,7 @@
 
 | หมวด | id ของหมวด | หัวข้อภายใน (id) |
 |---|---|---|
-| หน้าแรก | `home` | `overview` `highlights` `chapters` `journey` |
+| หน้าแรก | `home` | `intro-clip` `overview` `highlights` `chapters` `journey` |
 | 01 เกี่ยวกับครูนพพล | `about` | `profile` `career` `praneet` `pn-photos` |
 | 02 การจัดการเรียนรู้และดูแลนักเรียน | `learning` | `teaching` `timetable` `online-systems` `homeroom` |
 | 03 เอกสารประกอบการประเมิน | `evidence` | `active-plan` `semester` `khs3` `archive` |
